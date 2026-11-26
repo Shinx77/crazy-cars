@@ -14,7 +14,7 @@ export default function SellForm() {
 
   const onChange = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
 
     const bad = {};
@@ -30,15 +30,19 @@ export default function SellForm() {
       return;
     }
 
-    // TODO: send `values` to your backend, for example:
-    // fetch('/api/sell-requests', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/json' },
-    //   body: JSON.stringify(values),
-    // });
+    try {
+      const response = await fetch('/api/sell-requests', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      });
+      if (!response.ok) throw new Error('We could not save your request. Please try again.');
 
-    setMessage('Thanks. We will call you soon to book the inspection.');
-    setValues({ make: '', year: '', km: '', phone: '' });
+      setMessage('Thanks. We will call you soon to book the inspection.');
+      setValues({ make: '', year: '', km: '', phone: '' });
+    } catch (requestError) {
+      setMessage(requestError.message);
+    }
   };
 
   return (
