@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "crazy-cars-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "ba05ee45-8445-4742-a9c5-35bf3de632cc"
     }
   ]
 }
